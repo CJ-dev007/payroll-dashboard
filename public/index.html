@@ -1,39 +1,228 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard</title>
-  <link rel="stylesheet" href="/output.css">
-  <script src="/src.js" defer></script>
-</head>
-<body class="min-h-screen bg-slate-100 text-slate-800">
-  <header class="border-b border-slate-200 bg-white px-6 py-4">
-    <h1 class="text-2xl font-bold text-blue-900">
-      Löne-Dashboard 
-    </h1>
-    <p class="mt-1 text-sm text-slate-500">
-      Översikt över löneunderlag
-    </p>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link href="/output.css" rel="stylesheet" />
+    <script src="/src.js" defer></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-800">
+    <!-- 1. Hela skärmen (Dela upp i vänster och höger med t.ex. flex eller grid) -->
+    <div class="flex min-h-screen bg-slate-300">
+      <!-- VÄNSTER: Sidomeny (Sidebar) -->
+      <aside class="w-64 bg-gray-200 p-6 flex flex-col justify-between">
+        <div>
+          <h2 class="text-xl font-bold mb-6">Löne-Dashboard</h2>
+          <nav class="space-y-4">
+            <a href="#" class="block font-medium">Översikt</a>
+            <a href="#" class="block text-gray-600">Löneunderlag</a>
+            <a href="#" class="block text-gray-600">Anställda</a>
+            <a href="#" class="block text-gray-600">Rapporter</a>
+            <a href="#" class="block text-gray-600">Inställningar</a>
+          </nav>
+        </div>
+        <!-- Profil längst ner i menyn -->
+        <div class="text-sm">
+          <p class="font-bold">Klara Konradsson</p>
+          <p class="text-xs text-gray-500">Administratörsvy</p>
+        </div>
+      </aside>
 
-  <main class="mx-auto max-w-6xl space-y-6 p-6">
-    <section class="rounded-xl bg-white p-6 shadow-sm">
-      <h2 class="text-lg font-semibold">
-        Registrera nytt löneunderlag
-      </h2>
-      <p class="mt-2 text-sm text-slate-600">
-        Här kommer formuläret för nya löneunderlag.
-      </p>
-    </section>
+ <!-- HÖGER SIDA: Container för Header + Huvudinnehåll -->
+      <div class="flex-1 flex flex-col">
+        
+        <!-- NY HEADER: Ligger överst till höger om aside -->
+        <header class="bg-slate-400 h-16 border-b border-gray-200 flex items-center justify-end px-8">
+          <span class="text-sm text-gray-800 font-bold">Klara Konradsson ▾</span>
+        </header>
 
-    <section class="rounded-xl bg-white p-6 shadow-sm">
-      <h2 class="text-lg font-semibold">Löneunderlag</h2>
-      <p class="mt-2 text-sm text-slate-600">
-        Här kommer tabellen med löneunderlag.
-      </p>
-    </section>
-  </main>
-</body>
+      <!-- HÖGER: Huvudinnehåll (Main Content) -->
+      <main class="flex-1 p-8">
+         <!-- Rubrik -->
+        <div class="mb-6">
+          <h1 class="text-3xl font-bold">Löne-Dashboard</h1>
+          <p class="text-sm text-gray-500">Administratörsvy</p>
+        </div>
+
+        <!-- STATISTIKBOXARNA (De 4 övre korten) -->
+        <div class="grid grid-cols-4 gap-4 mb-8">
+          <div class="bg-white p-4 rounded shadow text-center">
+            <p class="text-xs text-gray-500 uppercase">Inkomna</p>
+            <p class="text-2xl font-bold" id="stat-incoming">12</p>
+            <p class="text-xs text-gray-400">underlag</p>
+          </div>
+          <div class="bg-white p-4 rounded shadow text-center">
+            <p class="text-xs text-gray-500 uppercase">Granskas</p>
+            <p class="text-2xl font-bold" id="stat-review">5</p>
+            <p class="text-xs text-gray-400">underlag</p>
+          </div>
+          <div class="bg-white p-4 rounded shadow text-center">
+            <p class="text-xs text-gray-500 uppercase">Klara</p>
+            <p class="text-2xl font-bold" id="stat-ready">23</p>
+            <p class="text-xs text-gray-400">underlag</p>
+          </div>
+          <div class="bg-white p-4 rounded shadow text-center">
+            <p class="text-xs text-gray-500 uppercase">Totalt</p>
+            <p class="text-2xl font-bold" id="stat-total">40</p>
+            <p class="text-xs text-gray-400">underlag</p>
+          </div>
+        </div>
+
+        <!-- NEDRE SEKTION: Två spalter bredvid varandra -->
+        <div class="grid grid-cols-2 gap-8">
+          <!-- VÄNSTER: Formulär för registrering -->
+          <section class="bg-white p-6 rounded shadow">
+            <h3 class="text-lg font-bold mb-4">Registrera nytt löneunderlag</h3>
+
+            <form id="salary-form" class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium"
+                  >Anställds namn *</label
+                >
+                <input
+                  type="text"
+                  id="input-name"
+                  required
+                  class="border p-2 w-full rounded"
+                  placeholder="Sök eller ange namn"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium"
+                  >Belopp eller timmar *</label
+                >
+                <div class="flex gap-2">
+                  <input
+                    type="number"
+                    id="input-amount"
+                    required
+                    class="border p-2 flex-1 rounded"
+                    placeholder="Ange belopp/timmar"
+                  />
+                  <select id="input-currency" class="border p-2 rounded">
+                    <option>SEK</option>
+                    <option>TIM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium"
+                  >Anställnings nr *</label
+                >
+                <input
+                  type="text"
+                  id="input-emp-id"
+                  required
+                  class="border p-2 w-full rounded"
+                  placeholder="Ex. 1301"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium">Lönetyp *</label>
+                <select
+                  id="input-type"
+                  required
+                  class="border p-2 w-full rounded"
+                  
+                >
+                  <option value="">VÄLJ lönetyp</option>
+                  <option value="Övertid">Övertid</option>
+                  <option value="Sjuklön">Sjuklön</option>
+                  <option value="Milersättning">Milersättning</option>
+                  <option value="Föräldrapenning">Föräldrapenning</option>
+                  <option value="VAB">VAB</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium"
+                  >Kommentar / beskrivning</label
+                >
+                <textarea
+                  id="input-comment"
+                  class="border p-2 w-full rounded h-24"
+                  placeholder="Beskriv löneunderlaget..."
+                ></textarea>
+              </div>
+
+              <div class="flex justify-end">
+                <button
+                  type="submit"
+                  class="bg-gray-800 text-white px-4 py-2 rounded"
+                >
+                  Lägg till underlag
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- HÖGER: Tabell över löneunderlag och sökfilter -->
+          <section
+            class="bg-white p-6 rounded shadow flex flex-col justify-between"
+          >
+            <div>
+              <!-- Sökfält och filter överst i sektionen -->
+              <div class="flex gap-2 mb-4">
+                <input
+                  type="text"
+                  id="filter-search"
+                  class="border p-1 text-sm rounded flex-1"
+                  placeholder="Sök anställd eller anställnings nr..."
+                />
+                <select id="filter-type" class="border p-1 text-sm rounded">
+                  <option>Alla lönetyper</option>
+                  <option>Övertid</option>
+                  <option>Sjuklön</option>
+                  <option>Milersättning</option>
+                  <option>Föräldrapenning</option>
+                  <option>VAB</option>
+
+                </select>
+                <select id="filter-status" class="border p-1 text-sm rounded">
+                  <option>Alla statusar</option>
+                  <option>Inkommet</option>
+                  <option>Granskas</option>
+                  <option>Påbörjat</option>
+                  <option>Klart</option>
+                </select>
+              </div>
+
+              <h3 class="text-lg font-bold mb-4">Löneunderlag</h3>
+
+              <!-- Den faktiska tabellen -->
+              <table class="w-full text-left text-sm border-collapse">
+                <thead>
+                  <tr
+                    class="border-b border-zinc-100 text-zinc-400 font-medium text-xs uppercase tracking-wider"
+                  >
+                    <th class="pb-2">Anställd</th>
+                    <th class="pb-2">Anst.nr</th>
+                    <th class="pb-2">Lönetyp</th>
+                    <th class="pb-2">Belopp/Tim</th>
+                    <th class="pb-2">Status</th>
+                    <th class="pb-2">Åtgärder</th>
+                  </tr>
+                </thead>
+                <tbody id="salary-table-body">
+                  <!-- Vår JavaScript-loop ritar ut data här! -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Paginering längst ner -->
+            <div
+              class="flex justify-between items-center mt-6 text-sm text-gray-500 border-t pt-4"
+            >
+              <div><span>&lt; 1 2 3 4 5 &gt;</span></div>
+              <div><span>Totalt 40 underlag</span></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
 </html>
