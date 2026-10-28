@@ -47,3 +47,20 @@ window.addEventListener("DOMContentLoaded", () => {
       console.error("Kunde inte hämta data:", error);
     });
 });
+
+function deleteRow(id) {
+  if (confirm("Är du helt säker på att du vill ta bort detta löneunderlag?")) {
+
+    fetch(`/api/salaries/${id}`, {
+      method: "DELETE"
+    })
+    .then((response) => {
+      if(response.ok) {
+        window.location.reload();
+    } else {
+      alert("Något gick fel när underlaget skulle tas bort.");
+    }
+    })
+    .catch((error) => console.error("Fel vid radering:", error));
+  }
+}
