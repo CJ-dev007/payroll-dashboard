@@ -3,7 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Detta behövs för att Express ska hitta till din public-mapp
 const __filename = fileURLToPath(import.meta.url);
@@ -55,6 +55,24 @@ let salaries = [
 app.get("/api/salaries", (req, res) => {
   res.json(salaries);
 });
+
+app.post("api/salaries", (req, res) => {
+  const newSalary = req.body;
+
+  newSalary.id = salaries.length > 0 ? salaries[salaries.length - 1].id + 1 : 1301;
+
+  salaries.push(newSalary);
+
+  res.status(201).json(newSalary);
+})
+
+app.delete("api/salaries/:id", (req, res) => {
+  const idToParams = Number(req.params.id);
+
+  salaries = salaries.filter(salary => salary.id !== idToParams);
+
+  res.status(204).send();
+})
 
 // Starta servern på port 3000
 app.listen(PORT, () => {
