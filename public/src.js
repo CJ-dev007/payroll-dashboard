@@ -48,10 +48,10 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-function deleteRow(id) {
+function deleteRow(employeeNo) {
   if (confirm("Är du helt säker på att du vill ta bort detta löneunderlag?")) {
 
-    fetch(`/api/salaries/${id}`, {
+    fetch(`/api/salaries/${employeeNo}`, {
       method: "DELETE"
     })
     .then((response) => {
@@ -63,4 +63,34 @@ function deleteRow(id) {
     })
     .catch((error) => console.error("Fel vid radering:", error));
   }
+}
+
+function editRow(employeeNo) {
+  console.log("Hämtar detaljer för anställd nr:", employeeNo);
+
+  fetch(`/api/salaries`)
+    .then((response) => response.json())
+    .then((allSalaries) => {
+      
+      const currentEmployee = allSalaries.find(salary => salary.id === Number(employeeNo));
+
+      if (currentEmployee) {
+        document.getElementById("modal-employee-name").innerText = currentEmployee.name;
+        document.getElementById("modal-employee-no").innerText = currentEmployee.id;
+        document.getElementById("modal-type").innerText = currentEmployee.type;
+        document.getElementById("modal-amount").innerText = currentEmployee.amount + " kr";
+        document.getElementById("modal-period").innerText = "2026-11";
+        document.getElementById("modal-created").innerText = "Inkommet datum";
+
+        document.getElementById("modal-status").value = currentEmployee.status;
+        document.getElementById("modal-comment").value = currentEmployee.comment || "";
+
+        document.getElementById("edit-modal").classList.remove("hidden");
+      }
+    })
+    .catch((error) => console.error("Kunde inte hämta detaljer:", error));
+}
+
+function closeModal() {
+  document.getElementById("edit-modal").classList.add("hidden");
 }
