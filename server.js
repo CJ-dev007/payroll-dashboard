@@ -26,7 +26,7 @@ let salaries = [
     id: 1302,
     name: "Bo Bengtsson",
     type: "Sjuklön",
-    amount: 800,
+    amount: 8,
     status: "Klart",
   },
   {
@@ -47,7 +47,7 @@ let salaries = [
     id: 1305,
     name: "Eva Eriksson",
     type: "Föräldrapenning",
-    amount: 600,
+    amount: 6,
     status: "Klart",
   },
 ];
@@ -65,6 +65,28 @@ app.post("api/salaries", (req, res) => {
 
   res.status(201).json(newSalary);
 })
+
+// Uppdatera ett befintligt löneunderlag
+app.put('/api/salaries/:id', (req, res) => {
+    const salaryId = Number(req.params.id);
+    const updatedData = req.body;
+
+    // Läs in den aktuella listan från din lokala filer/databas (eller vad din server använder för allSalaries)
+    // OBS: Beroende på hur din lärare byggt server.js kan namnet på listan variera (t.ex. salaries eller data)
+    let index = salaries.findIndex(s => s.id === salaryId);
+
+    if (index !== -1) {
+        // Uppdatera värdena på raden
+        salaries[index] = { ...salaries[index], ...updatedData };
+        
+        // Om din server sparar till en fil i /db-mappen (t.ex. fs.writeFileSync), gör den det här.
+        // Annars returnerar vi bara den uppdaterade listan direkt:
+        res.status(200).json({ message: "Ändringarna sparades!", salary: salaries[index] });
+    } else {
+        res.status(404).json({ message: "Löneunderlaget hittades inte." });
+    }
+});
+
 
 app.delete("api/salaries/:id", (req, res) => {
   const idToParams = Number(req.params.id);
