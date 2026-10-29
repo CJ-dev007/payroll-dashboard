@@ -120,17 +120,22 @@ if (salaryForm) {
 
     const name = document.getElementById("input-name").value;
     const amount = Number(document.getElementById("input-amount").value);
-    const currency = document.getElementById("input-currency").value;
+    let currency = document.getElementById("input-currency").value;
     const empId = document.getElementById("input-emp-id").value;
     const type = document.getElementById("input-type").value;
     const comment = document.getElementById("input-comment").value;
+
+    if (type === "Sjuklön" || type === "Föräldrapenning") {
+      currency = "TIM";
+    }
 
         // 2. Paketera ihop det till ett snyggt objekt
     const newSalaryData = {
         name: name,
         type: type,
         amount: `${amount} ${currency}`, // Slår ihop t.ex. "6" och "SEK" till "6 SEK"
-        status: "Inkommet"
+        status: "Inkommet",
+        comment: comment
     };
 
         fetch("/api/salaries", {
