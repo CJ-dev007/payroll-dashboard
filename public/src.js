@@ -19,26 +19,34 @@ window.addEventListener("DOMContentLoaded", () => {
                 <td class="py-2">${salary.type}</td>
                 <td class="py-2">${salary.amount}</td>
                 <td class="py-2"><span class="bg-gray-100 px-2 py-0.5 rounded text-xs">${salary.status}</span></td>
-               
-                <td class="py-2 text-right">
-                    <div class="flex justify-end items-center gap-3">
-        
-                <!-- PENNA (Redigera) -->
-                <button onclick="editRow('${salary.id}')" class="text-gray-900 hover:text-green-700 transition-colors p-1 rounded hover:bg-red-50">
-                    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
-                    </svg>
-                </button>
+               `;
 
-                <!-- SOPTUNNA (Ta bort) -->
-                <button onclick="deleteRow('${salary.id}')" class="text-gray-900 hover:text-red-700 transition-colors p-1 rounded hover:bg-red-50">
-                    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
-                    </svg>
-                </button>
-                </div>
-               </td> 
-            `;
+        const actionsTd = document.createElement("td");
+        actionsTd.className = "py-2 text-right";
+
+        const actionContainer = document.createElement("div");
+        actionContainer.className = "flex justify-end items-center gap-3";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "text-gray-900 hover:text-green-700 transition-colors p-1 rounded hover:bg-red-50";
+        editBtn.innerHTML = getEditIcon();
+        editBtn.addEventListener("click", () => {
+          editRow(salary.id);
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "text-gray-900 hover:text-red-700 transition-colors p-1 rounded hover:bg-red-50";
+        deleteBtn.innerHTML = getDeleteIcon();
+        deleteBtn.addEventListener("click", () => {
+          deleteRow(salary.id);
+        });
+
+        actionContainer.appendChild(editBtn);
+        actionContainer.appendChild(deleteBtn);
+        actionsTd.appendChild(actionContainer);
+        row.appendChild(actionsTd);
 
         tableBody.appendChild(row);
       });
@@ -93,4 +101,20 @@ function editRow(employeeNo) {
 
 function closeModal() {
   document.getElementById("edit-modal").classList.add("hidden");
+}
+
+// Funktion som returnerar SVG-koden för pennan (Redigera)
+function getEditIcon() {
+    return `
+    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+    </svg>`;
+}
+
+// Funktion som returnerar SVG-koden för soptunnan (Ta bort)
+function getDeleteIcon() {
+    return `
+    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+    </svg>`;
 }
