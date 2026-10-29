@@ -13,13 +13,12 @@ Detta är ett individuellt skolprojekt i kursen "JavaScript i webbläsaren". App
 - Detaljvy i form av en dialogruta som visar utökad information.
 
 ## Teknologier
-- **Frontend:** HTML, JavaScript (klient), Tailwind CSS v4
+- **Frontend:** HTML, JavaScript, Tailwind CSS v4
 - **Backend:** Node.js, Express, SQLite
 
 ## Installation och uppstart
 För att köra projektet lokalt:
 
 1. Kör `npm install` för att hämta alla paket.
-2. Starta servern med `npm run dev`.
-3. Starta Tailwind-motorn med `npm run css`.
-4. Öppna `http://localhost:3000` i webbläsaren.
+2. Starta hela applikationen med `npm run dev`.
+3. Öppna `http://localhost:3000` i webbläsaren.
