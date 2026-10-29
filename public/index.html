@@ -98,6 +98,7 @@
                     type="number"
                     id="input-amount"
                     required
+                    min="0"
                     class="border p-2 flex-1 rounded"
                     placeholder="Ange belopp/timmar"
                   />
@@ -106,6 +107,7 @@
                     <option>TIM</option>
                   </select>
                 </div>
+                <span id="amount-warning" class="test-xs text-red-500 mt-1 hidden">Negativa tal är inte tillåtna</span>
               </div>
 
               <div>
@@ -135,15 +137,17 @@
                   <option value="Milersättning">Milersättning</option>
                   <option value="Föräldrapenning">Föräldrapenning</option>
                   <option value="VAB">VAB</option>
+                  <option value="Friskvård">Friskvård</option>
                 </select>
               </div>
 
               <div>
                 <label class="block text-sm font-medium"
-                  >Kommentar / beskrivning</label
+                  >Kommentar / beskrivning *</label
                 >
                 <textarea
                   id="input-comment"
+                  required
                   class="border p-2 w-full rounded h-24"
                   placeholder="Beskriv löneunderlaget..."
                 ></textarea>
@@ -152,7 +156,7 @@
               <div class="flex justify-end">
                 <button
                   type="submit"
-                  class="bg-gray-800 text-white px-4 py-2 rounded"
+                  class="bg-indigo-500 text-white rounded hover:bg-indigo-700 shadow px-4 py-2"
                 >
                   Lägg till underlag
                 </button>
@@ -180,6 +184,7 @@
                   <option>Milersättning</option>
                   <option>Föräldrapenning</option>
                   <option>VAB</option>
+                  <option>Friskvård</option>
 
                 </select>
                 <select id="filter-status" class="border p-1 text-sm rounded">

@@ -112,6 +112,94 @@ function closeModal() {
   document.getElementById("edit-modal").classList.add("hidden");
 }
 
+const salaryForm =document.getElementById("salary-form");
+
+if (salaryForm) {
+  salaryForm.addEventListener("submit", (event) => {
+    event.preventDefault(); 
+
+    const name = document.getElementById("input-name").value;
+    const amount = Number(document.getElementById("input-amount").value);
+    const currency = document.getElementById("input-currency").value;
+    const empId = document.getElementById("input-emp-id").value;
+    const type = document.getElementById("input-type").value;
+    const comment = document.getElementById("input-comment").value;
+
+        // 2. Paketera ihop det till ett snyggt objekt
+    const newSalaryData = {
+        name: name,
+        type: type,
+        amount: `${amount} ${currency}`, // Slår ihop t.ex. "6" och "SEK" till "6 SEK"
+        status: "Inkommet"
+    };
+
+        fetch("/api/salaries", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(newSalaryData)
+        })
+        .then(response => {
+        if (response.status === 201) {
+            return response.json();
+        }
+        throw new Error("Kunde inte spara");
+    })
+    .then(data => {
+        console.log("Servern tog emot och sparade datan!", data);
+        
+        salaryForm.reset();
+
+        const tableBody = document.getElementById("salary-table-body");
+        if (tableBody) {
+            const row = document.createElement("tr");
+            row.className = "border-b border-gray-100 text-sm";
+
+            row.innerHTML = `
+                <td class="py-2">${data.name}</td>
+                <td class="py-2">${data.id}</td>
+                <td class="py-2">${data.type}</td>
+                <td class="py-2">${data.amount}</td>
+                <td class="py-2"><span class="bg-gray-100 px-2 py-0.5 rounded text-xs">${data.status}</span></td>
+            `;
+
+            const actionsTd = document.createElement("td");
+            actionsTd.className = "py-2 text-right";
+
+            const actionContainer = document.createElement("div");
+            actionContainer.className = "flex justify-end items-center gap-3";
+
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "text-gray-900 hover:text-green-700 transition-colors p-1 rounded hover:bg-red-50";
+            editBtn.innerHTML = getEditIcon();
+            editBtn.addEventListener("click", () => {
+              editRow(data.id);
+            });
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.type = "button";
+            deleteBtn.className = "text-gray-900 hover:text-red-700 transition-colors p-1 rounded hover:bg-red-50";
+            deleteBtn.innerHTML = getDeleteIcon();
+            deleteBtn.addEventListener("click", () => {
+              deleteRow(data.id);
+            });
+
+            actionContainer.appendChild(editBtn);
+            actionContainer.appendChild(deleteBtn);
+            actionsTd.appendChild(actionContainer);
+            row.appendChild(actionsTd);
+
+            tableBody.appendChild(row);
+        }
+    })
+    .catch(error => {
+        console.error("Något gick fel vid inskickningen:", error);
+    });
+  });
+}
+
 // Funktion som returnerar SVG-koden för pennan (Redigera)
 function getEditIcon() {
     return `
@@ -175,3 +263,19 @@ if (saveModalBtn) {
     });
 }
 
+const amountInput = document.getElementById("input-amount");
+const amountWarning = document.getElementById("amount-warning");
+
+if (amountInput && amountWarning) {
+  amountInput.addEventListener("keydown", (event) => {
+    if (event.key === "-") {
+      event.preventDefault();
+
+      amountWarning.classList.remove("hidden");
+
+      setTimeout(() => {
+        amountWarning.classList.add("hidden");
+      }, 3000);
+    }
+  });
+}

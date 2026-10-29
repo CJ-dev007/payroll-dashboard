@@ -56,7 +56,7 @@ app.get("/api/salaries", (req, res) => {
   res.json(salaries);
 });
 
-app.post("api/salaries", (req, res) => {
+app.post("/api/salaries", (req, res) => {
   const newSalary = req.body;
 
   newSalary.id = salaries.length > 0 ? salaries[salaries.length - 1].id + 1 : 1301;
@@ -72,7 +72,6 @@ app.put('/api/salaries/:id', (req, res) => {
     const updatedData = req.body;
 
     // Läs in den aktuella listan från din lokala filer/databas (eller vad din server använder för allSalaries)
-    // OBS: Beroende på hur din lärare byggt server.js kan namnet på listan variera (t.ex. salaries eller data)
     let index = salaries.findIndex(s => s.id === salaryId);
 
     if (index !== -1) {
@@ -88,7 +87,7 @@ app.put('/api/salaries/:id', (req, res) => {
 });
 
 
-app.delete("api/salaries/:id", (req, res) => {
+app.delete("/api/salaries/:id", (req, res) => {
   const idToParams = Number(req.params.id);
 
   salaries = salaries.filter(salary => salary.id !== idToParams);
