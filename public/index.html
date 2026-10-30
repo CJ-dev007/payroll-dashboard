@@ -7,25 +7,25 @@
     <link href="/output.css" rel="stylesheet" />
     <script src="/src.js" defer></script>
   </head>
-  <body class="min-h-screen bg-slate-100 text-slate-800">
+  <body class="min-h-screen bg-slate-200 text-slate-800">
     <!-- 1. Hela skärmen (Dela upp i vänster och höger med t.ex. flex eller grid) -->
-    <div class="flex min-h-screen bg-slate-300">
+    <div class="flex min-h-screen">
       <!-- VÄNSTER: Sidomeny (Sidebar) -->
-      <aside class="w-64 bg-gray-200 p-6 flex flex-col justify-between">
+      <aside class="w-64 bg-slate-900 text-white p-6 border-r border-slate-800 shadow-xl flex flex-col justify-between">
         <div>
-          <h2 class="text-xl font-bold mb-6">Löne-Dashboard</h2>
+          <h2 class="text-xl font-bold mb-6 text-white">Löne-Dashboard</h2>
           <nav class="space-y-4">
-            <a href="#" class="block font-medium">Översikt</a>
-            <a href="#" class="block text-gray-600">Löneunderlag</a>
-            <a href="#" class="block text-gray-600">Anställda</a>
-            <a href="#" class="block text-gray-600">Rapporter</a>
-            <a href="#" class="block text-gray-600">Inställningar</a>
+            <a href="#" class="block font-medium text-white">Översikt</a>
+            <a href="#" class="block text-slate-400">Löneunderlag</a>
+            <a href="#" class="block text-slate-400">Anställda</a>
+            <a href="#" class="block text-slate-400">Rapporter</a>
+            <a href="#" class="block text-slate-400">Inställningar</a>
           </nav>
         </div>
         <!-- Profil längst ner i menyn -->
-        <div class="text-sm">
-          <p class="font-bold">Klara Konradsson</p>
-          <p class="text-xs text-gray-500">Administratörsvy</p>
+        <div class="text-sm border-t border-slate-800 pt-4">
+          <p class="font-bold text-white">Klara Konradsson</p>
+          <p class="text-xs text-slate-400">Administratörsvy</p>
         </div>
       </aside>
 
@@ -33,8 +33,8 @@
       <div class="flex-1 flex flex-col">
         
         <!-- NY HEADER: Ligger överst till höger om aside -->
-        <header class="bg-slate-400 h-16 border-b border-gray-200 flex items-center justify-end px-8">
-          <span class="text-sm text-gray-800 font-bold">Klara Konradsson ▾</span>
+        <header class="bg-slate-900 h-16 border-b border-slate-800 shadow-sm text-slate-200 flex items-center justify-end px-8">
+          <span class="text-sm text-slate-200 font-bold">Klara Konradsson ▾</span>
         </header>
 
       <!-- HÖGER: Huvudinnehåll (Main Content) -->
@@ -47,89 +47,67 @@
 
         <!-- STATISTIKBOXARNA (De 4 övre korten) -->
         <div class="grid grid-cols-4 gap-4 mb-8">
-          <div class="bg-white p-4 rounded shadow text-center">
-            <p class="text-xs text-gray-500 uppercase">Inkomna</p>
-            <p class="text-2xl font-bold" id="stat-incoming">12</p>
-            <p class="text-xs text-gray-400">underlag</p>
+          <div class="bg-blue-50 p-4 rounded-xl shadow-md text-center border-2 border-blue-100">
+            <p class="text-xs text-blue-700 font-semibold uppercase">Inkomna</p>
+            <p class="text-2xl font-bold text-blue-800" id="stat-incoming">12</p>
+            <p class="text-xs text-blue-600">underlag</p>
           </div>
-          <div class="bg-white p-4 rounded shadow text-center">
-            <p class="text-xs text-gray-500 uppercase">Granskas</p>
-            <p class="text-2xl font-bold" id="stat-review">5</p>
-            <p class="text-xs text-gray-400">underlag</p>
+          <div class="bg-amber-50 p-4 rounded-xl shadow-md text-center border-2 border-amber-100">
+            <p class="text-xs text-amber-700 font-semibold uppercase">Granskas</p>
+            <p class="text-2xl font-bold text-amber-800" id="stat-review">5</p>
+            <p class="text-xs text-amber-600">underlag</p>
           </div>
-          <div class="bg-white p-4 rounded shadow text-center">
-            <p class="text-xs text-gray-500 uppercase">Klara</p>
-            <p class="text-2xl font-bold" id="stat-ready">23</p>
-            <p class="text-xs text-gray-400">underlag</p>
+          <div class="bg-green-50 p-4 rounded-xl shadow-md text-center border-2 border-green-100">
+            <p class="text-xs text-green-700 font-semibold uppercase">Klara</p>
+            <p class="text-2xl font-bold text-green-800" id="stat-ready">23</p>
+            <p class="text-xs text-green-600">underlag</p>
           </div>
-          <div class="bg-white p-4 rounded shadow text-center">
-            <p class="text-xs text-gray-500 uppercase">Totalt</p>
-            <p class="text-2xl font-bold" id="stat-total">40</p>
-            <p class="text-xs text-gray-400">underlag</p>
+          <div class="bg-slate-50 p-4 rounded-xl shadow-md text-center border-2 border-slate-100">
+            <p class="text-xs text-slate-600 font-semibold uppercase">Totalt</p>
+            <p class="text-2xl font-bold text-slate-800" id="stat-total">40</p>
+            <p class="text-xs text-slate-600">underlag</p>
           </div>
         </div>
 
         <!-- NEDRE SEKTION: Två spalter bredvid varandra -->
         <div class="grid grid-cols-2 gap-8">
           <!-- VÄNSTER: Formulär för registrering -->
-          <section class="bg-white p-6 rounded shadow">
+          <section class="bg-slate-50 p-6 rounded-xl shadow-lg border border-slate-100">
             <h3 class="text-lg font-bold mb-4">Registrera nytt löneunderlag</h3>
 
-            <form id="salary-form" class="space-y-4">
+            <form id="salary-form" class="grid grid-cols-2 gap-8">
               <div>
-                <label class="block text-sm font-medium"
+                <label class="block text-sm font-medium mb-2"
                   >Anställds namn *</label
                 >
                 <input
                   type="text"
                   id="input-name"
                   required
-                  class="border p-2 w-full rounded"
+                  class="border p-2 w-full rounded bg-white"
                   placeholder="Sök eller ange namn"
                 />
               </div>
 
               <div>
-                <label class="block text-sm font-medium"
-                  >Belopp eller timmar *</label
-                >
-                <div class="flex gap-2">
-                  <input
-                    type="number"
-                    id="input-amount"
-                    required
-                    min="0"
-                    class="border p-2 flex-1 rounded"
-                    placeholder="Ange belopp/timmar"
-                  />
-                  <select id="input-currency" class="border p-2 rounded">
-                    <option>SEK</option>
-                    <option>TIM</option>
-                  </select>
-                </div>
-                <span id="amount-warning" class="test-xs text-red-500 mt-1 hidden">Negativa tal är inte tillåtna</span>
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium"
+                <label class="block text-sm font-medium mb-2"
                   >Anställnings nr *</label
                 >
                 <input
                   type="text"
                   id="input-emp-id"
                   required
-                  class="border p-2 w-full rounded"
+                  class="border p-2 w-full rounded bg-white"
                   placeholder="Ex. 1301"
                 />
               </div>
 
               <div>
-                <label class="block text-sm font-medium">Lönetyp *</label>
+                <label class="block text-sm font-medium mb-2">Lönetyp *</label>
                 <select
                   id="input-type"
                   required
-                  class="border p-2 w-full rounded"
-                  
+                  class="border p-2 w-full rounded bg-white"
                 >
                   <option value="">VÄLJ lönetyp</option>
                   <option value="Övertid">Övertid</option>
@@ -142,18 +120,39 @@
               </div>
 
               <div>
-                <label class="block text-sm font-medium"
+                <label class="block text-sm font-medium mb-2"
+                  >Belopp eller timmar *</label
+                >
+                <div class="flex gap-2">
+                  <input
+                    type="number"
+                    id="input-amount"
+                    required
+                    min="0"
+                    class="border p-2 flex-1 rounded bg-white"
+                    placeholder="Ange belopp/timmar"
+                  />
+                  <select id="input-currency" class="border p-2 rounded bg-white">
+                    <option>SEK</option>
+                    <option>TIM</option>
+                  </select>
+                </div>
+                <span id="amount-warning" class="test-xs text-red-500 mt-1 hidden">Negativa tal är inte tillåtna</span>
+              </div>
+
+              <div class="col-span-2">
+                <label class="block text-sm font-medium mb-2"
                   >Kommentar / beskrivning *</label
                 >
                 <textarea
                   id="input-comment"
                   required
-                  class="border p-2 w-full rounded h-24"
+                  class="border p-2 w-full rounded h-36 bg-slate-200"
                   placeholder="Beskriv löneunderlaget..."
                 ></textarea>
               </div>
 
-              <div class="flex justify-end">
+              <div class="col-span-2 flex justify-end">
                 <button
                   type="submit"
                   class="bg-indigo-500 text-white rounded hover:bg-indigo-700 shadow px-4 py-2"
@@ -166,7 +165,7 @@
 
           <!-- HÖGER: Tabell över löneunderlag och sökfilter -->
           <section
-            class="bg-white p-6 rounded shadow flex flex-col justify-between"
+            class="bg-slate-50 p-6 rounded-xl shadow-lg border border-slate-100 flex flex-col justify-between"
           >
             <div>
               <!-- Sökfält och filter överst i sektionen -->
@@ -174,10 +173,10 @@
                 <input
                   type="text"
                   id="filter-search"
-                  class="border p-1 text-sm rounded flex-1"
+                  class="border p-1 text-sm rounded flex-1 bg-white"
                   placeholder="Sök anställd eller anställnings nr..."
                 />
-                <select id="filter-type" class="border p-1 text-sm rounded">
+                <select id="filter-type" class="border p-1 text-sm rounded bg-white">
                   <option>Alla lönetyper</option>
                   <option>Övertid</option>
                   <option>Sjuklön</option>
@@ -187,7 +186,7 @@
                   <option>Friskvård</option>
 
                 </select>
-                <select id="filter-status" class="border p-1 text-sm rounded">
+                <select id="filter-status" class="border p-1 text-sm rounded bg-white">
                   <option>Alla statusar</option>
                   <option>Inkommet</option>
                   <option>Granskas</option>
@@ -200,16 +199,16 @@
 
               <!-- Den faktiska tabellen -->
               <table class="w-full text-left text-sm border-collapse">
-                <thead>
+                <thead class="bg-slate-200 border-b border-slate-300">
                   <tr
                     class="border-b border-zinc-100 text-zinc-400 font-medium text-xs uppercase tracking-wider"
                   >
-                    <th class="pb-2">Anställd</th>
-                    <th class="pb-2">Anst.nr</th>
-                    <th class="pb-2">Lönetyp</th>
-                    <th class="pb-2">Belopp/Tim</th>
-                    <th class="pb-2">Status</th>
-                    <th class="pb-2">Åtgärder</th>
+                    <th class="py-3 px-4 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Anställd</th>
+                    <th class="py-3 px-4 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Anst.nr</th>
+                    <th class="py-3 px-4 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Lönetyp</th>
+                    <th class="py-3 px-4 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Belopp/tim</th>
+                    <th class="py-3 px-4 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Status</th>
+                    <th class="py-3 px-4 text-right text-xs font-bold text-slate-600 uppercase tracking-wider">Åtgärder</th>
                   </tr>
                 </thead>
                 <tbody id="salary-table-body">
@@ -220,9 +219,9 @@
 
             <!-- Paginering längst ner -->
             <div
-              class="flex justify-between items-center mt-6 text-sm text-gray-500 border-t pt-4"
+              class="flex justify-end gap-6 items-center mt-6 text-sm text-gray-500 border-t pt-4"
             >
-              <div><span>&lt; 1 2 3 4 5 &gt;</span></div>
+              <div><span>&lt; <strong>[ 1 ]</strong> [ 2 ] [ 3 ] [ 4 ]  &gt;</span></div>
               <div><span>Totalt 40 underlag</span></div>
             </div>
           </section>
@@ -255,6 +254,7 @@
                     <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Status</label>
                     <select id="modal-status" class="w-1/3 border border-slate-200 rounded p-2 text-sm bg-slate-100">
                       <option value="Inkommet">Inkommet</option>
+                      <option value="Påbörjat">Påbörjat</option>
                       <option value="Behandlas">Behandlas</option>
                       <option value="Granskas">Granskas</option>
                       <option value="Klart">Klart</option>

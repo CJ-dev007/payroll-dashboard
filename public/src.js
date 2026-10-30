@@ -10,21 +10,43 @@ window.addEventListener("DOMContentLoaded", () => {
 
       tableBody.innerHTML = "";
 
-      data.forEach((salary) => {
+      data.forEach((salary, i) => {
         const row = document.createElement("tr");
 
-        row.className = "border-b border-gray-100 text-sm";
+        const rowBg = i % 2 === 0 ? "bg-slate-50" : "bg-slate-100/50";
+        row.className = `border-b border-slate-200/60 text-sm hover:bg-slate-200/40 transition-colors ${rowBg}`;
+
+        let statusClass = "bg-gray-100 text-gray-800"; // Fallback om okänd status
+    
+        switch(salary.status) {
+            case "Inkommet":
+                statusClass = "bg-blue-100 text-blue-800";
+                break;
+            case "Påbörjat": // <-- NY STATUS
+                statusClass = "bg-purple-100 text-purple-800"; 
+                break;    
+            case "Granskas":
+                statusClass = "bg-amber-100 text-amber-800";
+                break;
+            case "Klart":
+                statusClass = "bg-green-100 text-green-800";
+                break;
+        }
 
         row.innerHTML = `
-                <td class="py-2">${salary.name}</td>
-                <td class="py-2">${salary.id}</td>
-                <td class="py-2">${salary.type}</td>
-                <td class="py-2">${salary.amount}</td>
-                <td class="py-2"><span class="bg-gray-100 px-2 py-0.5 rounded text-xs">${salary.status}</span></td>
-               `;
+                <td class="py-2 px-4">${salary.name}</td>
+                <td class="py-2 px-4">${salary.id}</td>
+                <td class="py-2 px-4">${salary.type}</td>
+                <td class="py-2 px-4">${salary.amount}</td>
+                <td class="py-2 px-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${statusClass}">
+                      ${salary.status}
+                  </span>
+                </td>
+              `;
 
         const actionsTd = document.createElement("td");
-        actionsTd.className = "py-2 text-right";
+        actionsTd.className = "py-2 px-4 text-right";
 
         const actionContainer = document.createElement("div");
         actionContainer.className = "flex justify-end items-center gap-3";
@@ -159,18 +181,24 @@ if (salaryForm) {
         const tableBody = document.getElementById("salary-table-body");
         if (tableBody) {
             const row = document.createElement("tr");
-            row.className = "border-b border-gray-100 text-sm";
+            const currentRowsCount = tableBody.children.length;
+            const rowBg = currentRowsCount % 2 === 0 ? "bg-slate-50" : "bg-slate-100/50";
+            row.className = `border-b border-slate-200/60 text-sm hover:bg-slate-200/40 transition-colors ${rowBg}`;
 
             row.innerHTML = `
-                <td class="py-2">${data.name}</td>
-                <td class="py-2">${data.id}</td>
-                <td class="py-2">${data.type}</td>
-                <td class="py-2">${data.amount}</td>
-                <td class="py-2"><span class="bg-gray-100 px-2 py-0.5 rounded text-xs">${data.status}</span></td>
+                <td class="py-2 px-4">${data.name}</td>
+                <td class="py-2 px-4 text-gray-500">${data.id}</td>
+                <td class="py-2 px-4 text-gray-500">${data.type}</td>
+                <td class="py-2 px-4">${data.amount}</td>
+                <td class="py-2 px-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                      ${data.status}
+                  </span>
+                </td>
             `;
 
             const actionsTd = document.createElement("td");
-            actionsTd.className = "py-2 text-right";
+            actionsTd.className = "py-2 px-4 text-right";
 
             const actionContainer = document.createElement("div");
             actionContainer.className = "flex justify-end items-center gap-3";
