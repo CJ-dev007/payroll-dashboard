@@ -43,6 +43,16 @@ if (rowCount.count === 0) {
   console.log("Databasen har fyllts med testdata från SQL-filen!");
 }
 
+app.get("/api/salaries/next-id", (req, res) => {
+  try {
+    const row = db.prepare("SELECT MAX(id) AS maxId FROM salaries").get();
+    const nextId = row.maxId ? row.maxId + 1 : 1301;
+    res.json({ nextId: nextId });
+  } catch (error) {
+    console.error("Fel vid hämtning av nästa ID:", error);
+    res.status(500).json({ error: "Kunde inte hämta nästa ID" });
+  }
+});
 
 app.get("/api/salaries", (req, res) => {
   try {
