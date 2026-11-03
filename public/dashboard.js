@@ -3,34 +3,62 @@ let currentSalaryId = null;
 window.addEventListener("DOMContentLoaded", () => {
   console.log("Dashboard Lönekonsult är igång!");
 
+document.querySelectorAll('[data-icon]').forEach(el => {
+  const iconName = el.getAttribute('data-icon');
+  const tailwindClasses = el.getAttribute('data-class');
+
+  el.outerHTML = getIcon(iconName, tailwindClasses);
+});
+
+let allSalaries = [];
+
   fetch("/api/salaries")
     .then((response) => response.json())
     .then((data) => {
-      const tableBody = document.getElementById("salary-table-body");
 
-      tableBody.innerHTML = "";
+      allSalaries = data;
+      renderTable(allSalaries);
+      window.filterSalaries = filterSalaries;
+    });
 
-      data.forEach((salary, i) => {
-        const row = document.createElement("tr");
+  function  renderTable(salariesToRender) {
+    const tableBody = document.getElementById("salary-table-body");
+    if (!tableBody) return;
 
-        const rowBg = i % 2 === 0 ? "bg-slate-50" : "bg-slate-100/50";
-        row.className = `border-b border-slate-200/60 text-sm hover:bg-slate-200/40 transition-colors ${rowBg}`;
+    tableBody.innerHTML = "";
 
-        let statusClass = "bg-gray-100 text-gray-800"; // Fallback om okänd status
-    
-        switch(salary.status) {
-            case "Inkommet":
-                statusClass = "bg-blue-100 text-blue-800";
-                break;
-            case "Påbörjat": // <-- NY STATUS
-                statusClass = "bg-purple-100 text-purple-800"; 
-                break;    
-            case "Granskas":
-                statusClass = "bg-amber-100 text-amber-800";
-                break;
-            case "Klart":
-                statusClass = "bg-green-100 text-green-800";
-                break;
+    salariesToRender.forEach((salary, i) => {
+      const row = document.createElement("tr");
+
+      const rowBg = i % 2 === 0 ? "bg-slate-50" : "bg-slate-100/50";
+      row.className = `border-b border-slate-200/60 text-sm hover:bg-slate-200/40 transition-colors ${rowBg}`;
+
+      let statusClass = "bg-gray-100 text-gray-800"; // Fallback om okänd status
+  
+      switch(salary.status) {
+          case "Inkommet":
+              statusClass = "bg-blue-100 text-blue-800";
+              break;
+          case "Påbörjat": // <-- NY STATUS
+              statusClass = "bg-purple-100 text-purple-800"; 
+              break;    
+          case "Granskas":
+              statusClass = "bg-amber-100 text-amber-800";
+              break;
+          case "Klart":
+              statusClass = "bg-green-100 text-green-800";
+              break;
+      }
+
+        // OBS: amount kommer som en sträng ("8 TIM") från API:et. 
+        // Vi måste rensa bort texten innan vi kör toFixed för att koden inte ska krascha!
+        const cleanAmount = String(salary.amount).replace(/[^0-9.]/g, "");
+        const numericValue = Number(cleanAmount);
+
+        if (String(salary.amount).includes("TIM")) {
+          salary.amount = numericValue.toFixed(2).replace(".", ",") + " TIM";
+        } else {
+          salary.amount = numericValue + " SEK";
         }
 
         row.innerHTML = `
@@ -74,11 +102,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
         tableBody.appendChild(row);
       });
-    })
-    .catch((error) => {
-      console.error("Kunde inte hämta data:", error);
-    });
-});
+    }
 
 function deleteRow(employeeNo) {
   if (confirm("Är du helt säker på att du vill ta bort detta löneunderlag?")) {
@@ -112,10 +136,11 @@ function editRow(employeeNo) {
         document.getElementById("modal-employee-no").innerText = currentEmployee.id;
         document.getElementById("modal-type").innerText = currentEmployee.type;
 
-        if (currentEmployee.type === "Sjuklön" || currentEmployee.type === "Föräldrapenning") {
-        document.getElementById("modal-amount").innerText = currentEmployee.amount.toFixed(2).replace(".", ",") + " timmar";
+        const cleanAmount = String(currentEmployee.amount).replace(/[^0-9.]/g, "");
+        if (String(currentEmployee.amount).includes("TIM")) {
+        document.getElementById("modal-amount").innerText = Number(cleanAmount).toFixed(2).replace(".", ",") + " tim";
       } else {
-        document.getElementById("modal-amount").innerText = currentEmployee.amount + " kr";
+        document.getElementById("modal-amount").innerText = Number(cleanAmount) + " SEK";
       }
 
         document.getElementById("modal-period").innerText = "2026-11";
@@ -140,18 +165,41 @@ if (salaryForm) {
   salaryForm.addEventListener("submit", (event) => {
     event.preventDefault(); 
 
-    const name = document.getElementById("input-name").value;
-    const amount = Number(document.getElementById("input-amount").value);
-    let currency = document.getElementById("input-currency").value;
-    const empId = document.getElementById("input-emp-id").value;
-    const type = document.getElementById("input-type").value;
-    const comment = document.getElementById("input-comment").value;
+const name = document.getElementById("input-name").value;
+const amount = Number(document.getElementById("input-amount").value);
+let currency = document.getElementById("input-currency").value;
+const empId = document.getElementById("input-emp-id").value;
+const type = document.getElementById("input-type").value;
+const comment = document.getElementById("input-comment").value;
 
-    if (type === "Sjuklön" || type === "Föräldrapenning") {
-      currency = "TIM";
+    // --- BEGRÄNSNING ENBART FÖR TIMMAR ---
+if (currency === "TIM") {
+    const rawAmountText = document.getElementById("input-amount").value;
+    
+    // 1. Kontrollera max totalt antal timmar (t.ex. max 168 timmar)
+    if (amount > 168) {
+        alert("Du kan inte mata in mer än 168 timmar.");
+        return; // Avbryter sparningen
     }
 
-        // 2. Paketera ihop det till ett snyggt objekt
+    // 2. Kontrollera antal siffror före och efter decimalen (max 2 heltal, max 2 decimaler)
+    // Vi delar upp texten vid punkt eller kommatecken
+    const parts = rawAmountText.replace(",", ".").split(".");
+    const heltal = parts[0];
+    const decimaler = parts[1] || "";
+
+    if (heltal.length > 3) {
+        alert("Timmar kan maximalt ha 2 siffror före decimalen (max 99).");
+        return; // Avbryter sparningen
+    }
+
+    if (decimaler.length > 2) {
+        alert("Timmar kan maximalt ha 2 decimaler (t.ex. 4,50).");
+        return; // Avbryter sparningen
+    }
+  }
+
+          // 2. Paketera ihop det till ett snyggt objekt
     const newSalaryData = {
         name: name,
         type: type,
@@ -184,6 +232,14 @@ if (salaryForm) {
             const currentRowsCount = tableBody.children.length;
             const rowBg = currentRowsCount % 2 === 0 ? "bg-slate-50" : "bg-slate-100/50";
             row.className = `border-b border-slate-200/60 text-sm hover:bg-slate-200/40 transition-colors ${rowBg}`;
+
+        const cleanAmount = String(data.amount).replace(/[^0-9.]/g, "");
+            const numericValue = Number(cleanAmount);
+            if (String(data.amount).includes("TIM")) {
+              data.amount = numericValue.toFixed(2).replace(".", ",") + " TIM";
+            } else {
+              data.amount = numericValue + " SEK";
+            }  
 
             row.innerHTML = `
                 <td class="py-2 px-4">${data.name}</td>
@@ -312,3 +368,62 @@ if (amountInput && amountWarning) {
     }
   });
 }
+
+const nameInput = document.getElementById('input-name');
+if (nameInput) {
+  nameInput.addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/[^A-Za-zåäöÅÄÖ\s\-]/g, '');
+  })
+}
+
+// Hämtar det EXAKTA nästa numret från backend när användaren skrivit klart namnet
+if (nameInput) {
+  nameInput.addEventListener('blur', () => {
+    if (nameInput.value.trim() !== "") {
+      fetch("/api/salaries/next-id")
+        .then(response => response.json())
+        .then(data => {
+          const empIdInput = document.getElementById('input-emp-id');
+          if (empIdInput) {
+            // Nu sätter vi det exakta numret som databasen har räknat ut!
+            empIdInput.value = data.nextId;
+          }
+        })
+        .catch(err => console.error("Kunde inte hämta nästa ID från servern:", err));
+    }
+  });
+}
+
+// Funktion som sköter sökningen och filtreringen
+function filterSalaries() {
+  
+  const searchInput = document.getElementById("filter-search");
+  const typeSelect = document.getElementById("filter-type");
+  const statusSelect = document.getElementById("filter-status");
+
+  // Hämta värdena och gör om till små bokstäver så att sökningen inte är petig med stora/små
+  const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : "";
+  const selectedType = typeSelect ? typeSelect.value : "";
+  const selectedStatus = statusSelect ? statusSelect.value : "";
+
+  // Filtrera den sparade listan
+  const filteredList = allSalaries.filter(salary => {
+    // 1. Kolla sökord (matchar namn eller anställnings-id?)
+    const nameMatch = salary.name ? salary.name.toLowerCase().includes(searchTerm) : false;
+    const idMatch = salary.id ? salary.id.toString().includes(searchTerm) : false;
+    const matchesSearch = searchTerm === "" || nameMatch || idMatch;
+
+    // 2. Kolla lönetyp (eller visa alla om rullistan är tom)
+    const matchesType = selectedType === "" || salary.type === selectedType;
+
+    // 3. Kolla status (eller visa alla om rullistan är tom)
+    const matchesStatus = selectedStatus === "" || salary.status === selectedStatus;
+
+    // Ta bara med raden om den klarar alla tre kontrollerna!
+    return matchesSearch && matchesType && matchesStatus;
+  });
+
+  // Skicka den rensade listan till din utritningsfunktion
+  renderTable(filteredList);
+}
+})
