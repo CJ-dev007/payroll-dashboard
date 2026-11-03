@@ -55,17 +55,18 @@ let allSalaries = [];
         const cleanAmount = String(salary.amount).replace(/[^0-9.]/g, "");
         const numericValue = Number(cleanAmount);
 
+        let formattedAmount = "";
         if (String(salary.amount).includes("TIM")) {
-          salary.amount = numericValue.toFixed(2).replace(".", ",") + " TIM";
+          formattedAmount = numericValue.toFixed(2).replace(".", ",") + " TIM";
         } else {
-          salary.amount = numericValue + " SEK";
+          formattedAmount = numericValue + " SEK";
         }
 
         row.innerHTML = `
                 <td class="py-2 px-4">${salary.name}</td>
                 <td class="py-2 px-4">${salary.id}</td>
                 <td class="py-2 px-4">${salary.type}</td>
-                <td class="py-2 px-4">${salary.amount}</td>
+                <td class="py-2 px-4">${formattedAmount}</td>
                 <td class="py-2 px-4">
                   <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${statusClass}">
                       ${salary.status}
@@ -124,24 +125,23 @@ function deleteRow(employeeNo) {
 function editRow(employeeNo) {
   console.log("Hämtar detaljer för anställd nr:", employeeNo);
 
-  fetch(`/api/salaries`)
+  fetch('/api/salaries')
     .then((response) => response.json())
     .then((allSalaries) => {
-      
       const currentEmployee = allSalaries.find(salary => salary.id === Number(employeeNo));
 
       if (currentEmployee) {
         currentSalaryId = currentEmployee.id;
         document.getElementById("modal-employee-name").innerText = currentEmployee.name;
-        document.getElementById("modal-employee-no").innerText = currentEmployee.id;
+        document.getElementById("modal-employee-no").innerText = currentEmployee.employeeNo;
         document.getElementById("modal-type").innerText = currentEmployee.type;
 
         const cleanAmount = String(currentEmployee.amount).replace(/[^0-9.]/g, "");
         if (String(currentEmployee.amount).includes("TIM")) {
-        document.getElementById("modal-amount").innerText = Number(cleanAmount).toFixed(2).replace(".", ",") + " tim";
-      } else {
-        document.getElementById("modal-amount").innerText = Number(cleanAmount) + " SEK";
-      }
+          document.getElementById("modal-amount").innerText = Number(cleanAmount).toFixed(2).replace(".", ",") + " tim";
+        } else {
+          document.getElementById("modal-amount").innerText = Number(cleanAmount) + " SEK";
+        }
 
         document.getElementById("modal-period").innerText = "2026-11";
         document.getElementById("modal-created").innerText = "Inkommet datum";
@@ -158,6 +158,7 @@ function editRow(employeeNo) {
 function closeModal() {
   document.getElementById("edit-modal").classList.add("hidden");
 }
+window.closeModal = closeModal;
 
 const salaryForm =document.getElementById("salary-form");
 
