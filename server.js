@@ -54,6 +54,15 @@ app.get("/api/salaries/next-id", (req, res) => {
   }
 });
 
+app.get("/api/types", (req, res) => {
+  try {
+    const types = db.prepare("SELECT * FROM salary_types").all();
+    res.json(types);
+  } catch (error) {
+    res.status(500).json({ error: "Kunde inte hämta lönetyper" });
+  }
+});
+
 app.get("/api/salaries", (req, res) => {
   try {
       const allSalaries = db.prepare("SELECT * FROM salaries").all();
@@ -88,7 +97,7 @@ app.post("/api/salaries", (req, res) => {
             comment: comment || ""
         };
 
-        // Svara med 201 Created och det nya objektet (krav från gula rutan!)
+        
         res.status(201).json(newSalary);
     } catch (error) {
         console.error("Fel vid sparande i DB:", error);
@@ -131,7 +140,7 @@ app.delete('/api/salaries/:id', (req, res) => {
         const result = deleteStmt.run(salaryId);
 
         if (result.changes > 0) {
-            res.status(200).json({ message: "Underlaget raderat från databasen!" });
+            res.status(204).send();
         } else {
             res.status(404).json({ error: "Löneunderlaget hittades inte." });
         }

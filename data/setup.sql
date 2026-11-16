@@ -18,3 +18,19 @@ INSERT INTO salaries (name, type, amount, status, comment) VALUES
 ('Cecilia Carlsson', 'Milersättning', '1200 SEK', 'Granskas', ''),
 ('Diana Danielsson', 'Friskvård', '750 SEK', 'Inkommet', ''),
 ('Eva Eriksson', 'Föräldrapenning', '6 TIM', 'Klart', '');
+
+
+-- Skapa tabellen för lönetyper
+CREATE TABLE IF NOT EXISTS salary_types (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+);
+
+-- Lägg in standardvärden för lönetyper om de inte redan finns
+INSERT OR IGNORE INTO salary_types (name) VALUES 
+('Övertid'),
+('Sjuklön'),
+('Milersättning'),
+('Föräldrapenning'),
+('VAB'),
+('Friskvård');

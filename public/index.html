@@ -132,12 +132,6 @@
                   class="border p-2 w-full rounded bg-white"
                 >
                   <option value="">VÄLJ lönetyp</option>
-                  <option value="Övertid">Övertid</option>
-                  <option value="Sjuklön">Sjuklön</option>
-                  <option value="Milersättning">Milersättning</option>
-                  <option value="Föräldrapenning">Föräldrapenning</option>
-                  <option value="VAB">VAB</option>
-                  <option value="Friskvård">Friskvård</option>
                 </select>
               </div>
 
@@ -149,9 +143,9 @@
                   <input
                     type="number"
                     id="input-amount"
-                    step="any"
+                    step="0.01"
                     required
-                    min="0"
+                    min="0.1"
                     class="border p-2 flex-1 rounded bg-white"
                     placeholder="Ange belopp/timmar"
                   />
@@ -160,7 +154,7 @@
                     <option>TIM</option>
                   </select>
                 </div>
-                <span id="amount-warning" class="test-xs text-red-500 mt-1 hidden">Negativa tal är inte tillåtna</span>
+                <span id="amount-warning" class="text-xs text-red-500 mt-1 hidden">Negativa tal är inte tillåtna</span>
               </div>
 
               <div class="col-span-2">

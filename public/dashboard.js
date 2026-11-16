@@ -21,7 +21,20 @@ let allSalaries = [];
       window.filterSalaries = filterSalaries;
     });
 
-  function  renderTable(salariesToRender) {
+  fetch("/api/types")
+  .then((response) => response.json())
+  .then((types) => {
+    const typeSelect = document.getElementById("input-type");
+    types.forEach((type) => {
+      const option = document.createElement("option");
+      option.value = type.name;
+      option.textContent = type.name;
+      typeSelect.appendChild(option);
+    });
+  })
+  .catch((error) => console.error("Fel vid hämtning av lönetyper:", error));
+
+    function  renderTable(salariesToRender) {
     const tableBody = document.getElementById("salary-table-body");
     if (!tableBody) return;
 
@@ -39,7 +52,7 @@ let allSalaries = [];
           case "Inkommet":
               statusClass = "bg-blue-100 text-blue-800";
               break;
-          case "Påbörjat": // <-- NY STATUS
+          case "Påbörjat":
               statusClass = "bg-purple-100 text-purple-800"; 
               break;    
           case "Granskas":
@@ -107,18 +120,21 @@ let allSalaries = [];
 
 function deleteRow(employeeNo) {
   if (confirm("Är du helt säker på att du vill ta bort detta löneunderlag?")) {
-
     fetch(`/api/salaries/${employeeNo}`, {
       method: "DELETE"
     })
     .then((response) => {
-      if(response.ok) {
-        window.location.reload();
+      if(response.status === 204) {
+        allSalaries = allSalaries.filter((salary) => salary.id !== employeeNo);
+        renderTable(allSalaries);
     } else {
       alert("Något gick fel när underlaget skulle tas bort.");
     }
     })
-    .catch((error) => console.error("Fel vid radering:", error));
+    .catch((error) => {
+      console.error("Fel vid radering:", error);
+      alert("Kunde inte nå servern. Löneunderlaget togs inte bort.");
+    });
   }
 }
 
@@ -133,7 +149,7 @@ function editRow(employeeNo) {
       if (currentEmployee) {
         currentSalaryId = currentEmployee.id;
         document.getElementById("modal-employee-name").innerText = currentEmployee.name;
-        document.getElementById("modal-employee-no").innerText = currentEmployee.employeeNo;
+        document.getElementById("modal-employee-no").innerText = currentEmployee.id;
         document.getElementById("modal-type").innerText = currentEmployee.type;
 
         const cleanAmount = String(currentEmployee.amount).replace(/[^0-9.]/g, "");
@@ -204,7 +220,7 @@ if (currency === "TIM") {
     const newSalaryData = {
         name: name,
         type: type,
-        amount: `${amount} ${currency}`, // Slår ihop t.ex. "6" och "SEK" till "6 SEK"
+        amount: `${amount} ${currency}`, 
         status: "Inkommet",
         comment: comment
     };
