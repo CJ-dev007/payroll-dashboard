@@ -243,62 +243,8 @@ if (currency === "TIM") {
         
         salaryForm.reset();
 
-        const tableBody = document.getElementById("salary-table-body");
-        if (tableBody) {
-            const row = document.createElement("tr");
-            const currentRowsCount = tableBody.children.length;
-            const rowBg = currentRowsCount % 2 === 0 ? "bg-slate-50" : "bg-slate-100/50";
-            row.className = `border-b border-slate-200/60 text-sm hover:bg-slate-200/40 transition-colors ${rowBg}`;
-
-        const cleanAmount = String(data.amount).replace(/[^0-9.]/g, "");
-            const numericValue = Number(cleanAmount);
-            if (String(data.amount).includes("TIM")) {
-              data.amount = numericValue.toFixed(2).replace(".", ",") + " TIM";
-            } else {
-              data.amount = numericValue + " SEK";
-            }  
-
-            row.innerHTML = `
-                <td class="py-2 px-4">${data.name}</td>
-                <td class="py-2 px-4 text-gray-500">${data.id}</td>
-                <td class="py-2 px-4 text-gray-500">${data.type}</td>
-                <td class="py-2 px-4">${data.amount}</td>
-                <td class="py-2 px-4">
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                      ${data.status}
-                  </span>
-                </td>
-            `;
-
-            const actionsTd = document.createElement("td");
-            actionsTd.className = "py-2 px-4 text-right";
-
-            const actionContainer = document.createElement("div");
-            actionContainer.className = "flex justify-end items-center gap-3";
-
-            const editBtn = document.createElement("button");
-            editBtn.type = "button";
-            editBtn.className = "text-gray-900 hover:text-green-700 transition-colors p-1 rounded hover:bg-red-50";
-            editBtn.innerHTML = getEditIcon();
-            editBtn.addEventListener("click", () => {
-              editRow(data.id);
-            });
-
-            const deleteBtn = document.createElement("button");
-            deleteBtn.type = "button";
-            deleteBtn.className = "text-gray-900 hover:text-red-700 transition-colors p-1 rounded hover:bg-red-50";
-            deleteBtn.innerHTML = getDeleteIcon();
-            deleteBtn.addEventListener("click", () => {
-              deleteRow(data.id);
-            });
-
-            actionContainer.appendChild(editBtn);
-            actionContainer.appendChild(deleteBtn);
-            actionsTd.appendChild(actionContainer);
-            row.appendChild(actionsTd);
-
-            tableBody.appendChild(row);
-        }
+        allSalaries.push(data);
+        renderTable(allSalaries);
     })
     .catch(error => {
         console.error("Något gick fel vid inskickningen:", error);
