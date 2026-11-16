@@ -25,14 +25,26 @@ let allSalaries = [];
   .then((response) => response.json())
   .then((types) => {
     const typeSelect = document.getElementById("input-type");
+    const filterTypeSelect = document.getElementById("filter-type");
+
     types.forEach((type) => {
-      const option = document.createElement("option");
-      option.value = type.name;
-      option.textContent = type.name;
-      typeSelect.appendChild(option);
+      if (typeSelect) {
+        const option = document.createElement("option");
+        option.value = type.name;
+        option.textContent = type.name;
+        typeSelect.appendChild(option);
+      }  
+
+      if (filterTypeSelect) {
+        const filterOption = document.createElement("option");
+        filterOption.value = type.name;
+        filterOption.textContent = type.name;
+        filterTypeSelect.appendChild(filterOption);
+      }
     });
   })
   .catch((error) => console.error("Fel vid hämtning av lönetyper:", error));
+
 
     function  renderTable(salariesToRender) {
     const tableBody = document.getElementById("salary-table-body");
@@ -45,6 +57,10 @@ let allSalaries = [];
 
       const rowBg = i % 2 === 0 ? "bg-slate-50" : "bg-slate-100/50";
       row.className = `border-b border-slate-200/60 text-sm hover:bg-slate-200/40 transition-colors ${rowBg}`;
+      row.classList.add("cursor-pointer");
+      row.addEventListener("click", () => {
+        editRow(salary.id);
+      });
 
       let statusClass = "bg-gray-100 text-gray-800"; // Fallback om okänd status
   
@@ -105,7 +121,8 @@ let allSalaries = [];
         deleteBtn.type = "button";
         deleteBtn.className = "text-gray-900 hover:text-red-700 transition-colors p-1 rounded hover:bg-red-50";
         deleteBtn.innerHTML = getIcon("trash", "w-5 h-5");
-        deleteBtn.addEventListener("click", () => {
+        deleteBtn.addEventListener("click", (event) => {
+          event.stopPropagation();
           deleteRow(salary.id);
         });
 
@@ -160,7 +177,7 @@ function editRow(employeeNo) {
         }
 
         document.getElementById("modal-period").innerText = "2026-11";
-        document.getElementById("modal-created").innerText = "Inkommet datum";
+        document.getElementById("modal-created").innerText = new Date().toLocaleDateString("sv-SE");
 
         document.getElementById("modal-status").value = currentEmployee.status;
         document.getElementById("modal-comment").value = currentEmployee.comment || "";
@@ -174,7 +191,11 @@ function editRow(employeeNo) {
 function closeModal() {
   document.getElementById("edit-modal").classList.add("hidden");
 }
-window.closeModal = closeModal;
+
+const closeModalX = document.getElementById("close-modal-x");
+
+if (closeModalX) closeModalX.addEventListener("click", closeModal);
+
 
 const salaryForm =document.getElementById("salary-form");
 

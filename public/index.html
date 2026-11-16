@@ -193,14 +193,11 @@
                   class="border p-1 text-sm rounded flex-1 bg-white"
                   placeholder="Sök anställd eller anställnings nr..."
                 />
+
+
                 <select id="filter-type" onchange="filterSalaries()" class="border p-1 text-sm rounded bg-white">
                   <option value="">Alla lönetyper</option>
-                  <option>Övertid</option>
-                  <option>Sjuklön</option>
-                  <option>Milersättning</option>
-                  <option>Föräldrapenning</option>
-                  <option>VAB</option>
-                  <option>Friskvård</option>
+                  
 
                 </select>
                 <select id="filter-status" onchange="filterSalaries()" class="border p-1 text-sm rounded bg-white">
@@ -246,7 +243,7 @@
           <div class="bg-white rounded-xl shadow-xl max-w-3xl w-full p-6 min-h-[500px] text-slate-800">
             <div class="flex justify-between items-center mb-6 border-b pb-2">
               <h3 class="text-xl font-bold">Detaljerat löneunderlag</h3>
-              <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 font-bold cursor-pointer">X</button>
+              <button id="close-modal-x" type="button" class="text-slate-400 hover:text-slate-600 font-bold cursor-pointer">X</button>
             </div>
             
             <!-- Här startar vår Grid med 2 spalter -->
