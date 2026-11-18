@@ -7,9 +7,8 @@
     <link href="/output.css" rel="stylesheet" />
   </head>
   <body class="min-h-screen bg-slate-200 text-slate-800">
-    <!-- 1. Hela skärmen (Dela upp i vänster och höger med t.ex. flex eller grid) -->
     <div class="flex min-h-screen">
-      <!-- VÄNSTER: Sidomeny (Sidebar) -->
+
       <aside class="w-64 bg-slate-900 text-white p-6 border-r border-slate-800 shadow-xl flex flex-col justify-between">
         <div>
           <h2 class="text-xl font-bold mb-6 text-white">Löne-Dashboard</h2>
@@ -31,17 +30,15 @@
               Inställningar</a>
           </nav>
         </div>
-        <!-- Profil längst ner i menyn -->
         <div class="text-sm border-t border-slate-800 pt-4">
           <p class="font-bold text-white">Klara Konradsson</p>
           <p class="text-xs text-slate-400">Administratörsvy</p>
         </div>
       </aside>
 
- <!-- HÖGER SIDA: Container för Header + Huvudinnehåll -->
+
       <div class="flex-1 flex flex-col">
         
-        <!-- NY HEADER: Ligger överst till höger om aside -->
         <header class="bg-slate-900 h-16 border-b border-slate-800 shadow-sm text-slate-200 flex items-center justify-end px-8">
           <span class="text-sm text-slate-200 font-bold flex items-center gap-2 cursor-pointer">
             <span data-icon="user" data-class="w-6 h-6 text-slate-300"></span>
@@ -50,15 +47,12 @@
           </span>
         </header>
 
-      <!-- HÖGER: Huvudinnehåll (Main Content) -->
       <main class="flex-1 p-8">
-         <!-- Rubrik -->
         <div class="mb-6">
           <h1 class="text-3xl font-bold">Löne-Dashboard</h1>
           <p class="text-sm text-gray-500">Administratörsvy</p>
         </div>
 
-        <!-- STATISTIKBOXARNA (De 4 övre korten) -->
         <div class="grid grid-cols-4 gap-4 mb-8">
           <div class="bg-blue-50 p-4 rounded-xl shadow-md text-center border-2 border-blue-100">
             <p class="text-xs text-blue-700 font-semibold uppercase flex items-center justify-center gap-2">Inkomna 
@@ -90,9 +84,7 @@
           </div>
         </div>
 
-        <!-- NEDRE SEKTION: Två spalter bredvid varandra -->
         <div class="grid grid-cols-2 gap-8">
-          <!-- VÄNSTER: Formulär för registrering -->
           <section class="bg-slate-50 p-6 rounded-xl shadow-lg border border-slate-100">
             <h3 class="text-lg font-bold mb-4">Registrera nytt löneunderlag</h3>
 
@@ -180,12 +172,10 @@
             </form>
           </section>
 
-          <!-- HÖGER: Tabell över löneunderlag och sökfilter -->
           <section
             class="bg-slate-50 p-6 rounded-xl shadow-lg border border-slate-100 flex flex-col justify-between"
           >
             <div>
-              <!-- Sökfält och filter överst i sektionen -->
               <div class="flex gap-2 mb-4">
                 <input
                   type="text"
@@ -211,7 +201,6 @@
 
               <h3 class="text-lg font-bold mb-4">Löneunderlag</h3>
 
-              <!-- Den faktiska tabellen -->
               <table class="w-full text-left text-sm border-collapse">
                 <thead class="bg-slate-200 border-b border-slate-300">
                   <tr
@@ -226,12 +215,10 @@
                   </tr>
                 </thead>
                 <tbody id="salary-table-body">
-                  <!-- Vår JavaScript-loop ritar ut data här! -->
                 </tbody>
               </table>
             </div>
 
-            <!-- Paginering längst ner -->
             <div
               class="flex justify-end gap-6 items-center mt-6 text-sm text-gray-500 border-t pt-4"
             >
@@ -245,11 +232,9 @@
               <h3 class="text-xl font-bold">Detaljerat löneunderlag</h3>
               <button id="close-modal-x" type="button" class="text-slate-400 hover:text-slate-600 font-bold cursor-pointer">X</button>
             </div>
-            
-            <!-- Här startar vår Grid med 2 spalter -->
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-              
-              <!-- VÄNSTER SPALT: Fast information (Här skapar vi ID-märken så JS kan fylla i texten sen) -->
+
               <div class="space-y-6 border-r pr-6 border-slate-100">
                 <h4 id="modal-employee-name" class="text-2xl font-semibold text-indigo-700 mb-4">-</h4>
                 
@@ -259,11 +244,9 @@
                 <div class="flex justify-between"><span class="text-slate-500">Period:</span> <span id="modal-period" class="font-medium">-</span></div>
                 <div class="flex justify-between"><span class="text-slate-500">Skapad:</span> <span id="modal-created" class="font-medium">-</span></div>
               </div>
-              
-              <!-- HÖGER SPALT: Saker man kan ändra på -->
+
               <div class="flex flex-col justify-between">
                 <div>
-                  <!-- Rullista för Status -->
                   <div class="mb-4">
                     <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Status</label>
                     <select id="modal-status" class="w-1/3 border border-slate-200 rounded p-2 text-sm bg-slate-100">
@@ -274,7 +257,6 @@
                     </select>
                   </div>
 
-                  <!-- Textfält för Kommentar från försystemet -->
                   <div class="mb-4">
                     <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Kommentar från försystemet</label>
                     <div class="w-full bg-slate-100 border border-slate-200 rounded p-2 text-slate-500 text-xs min-h-[60px]">
@@ -282,21 +264,17 @@
                     </div>
                   </div>
 
-                  <!-- Textfält för Redigera kommentar -->
                   <div class="mb-4">
                     <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Redigera kommentar</label>
                     <textarea id="modal-comment" rows="3" class="w-full border border-slate-200 rounded p-2 text-sm resize-none" placeholder="Skriv en kommentar..."></textarea>
                   </div>
                 </div>
 
-                <!-- Knappar längst ner till höger -->
                 <div class="flex justify-end gap-2 pt-4 mt-6 border-t border-slate-100">
                     <button id="cancel-modal-btn" type="button" class="px-4 py-2 bg-gray-200 border border-slate-200 rounded text-slate-700 hover:bg-gray-400">Avbryt</button>
                     <button id="save-modal-btn" type="button" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 shadow">Spara ändringar</button>
                 </div>
-
               </div>
-
             </div>
           </div>
         </div>
