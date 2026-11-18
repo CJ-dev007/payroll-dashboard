@@ -7,7 +7,6 @@ import fs from "fs";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Detta behövs för att Express ska hitta till din public-mapp
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -28,17 +27,13 @@ db.prepare(`
   db.prepare("INSERT OR IGNORE INTO sqlite_sequence (name, seq) VALUES ('salaries', 1300)").run();
 
   
-// Berätta för Express att servera alla dina frontend-filer (HTML, CSS, JS) från public-mappen
 app.use(express.static(path.join(__dirname, "public")));
 
-// Om databasen är helt tom, kör vi din .sql-fil för att lägga till testdatan automatiskt
 const rowCount = db.prepare("SELECT COUNT(*) as count FROM salaries").get();
 
 if (rowCount.count === 0) {
   console.log("Databasen är tom! Initierar från setup.sql...");
-  // Läser in texten från din sql-fil i data-mappen
   const sqlInit = fs.readFileSync(path.join(__dirname, "data", "setup.sql"), "utf8");
-  // Kör alla SQL-kommandon på en gång
   db.exec(sqlInit);
   console.log("Databasen har fyllts med testdata från SQL-filen!");
 }
@@ -73,23 +68,22 @@ app.get("/api/salaries", (req, res) => {
   }
  });
 
-// Registrera ett nytt löneunderlag i databasen
+
 app.post("/api/salaries", (req, res) => {
     try {
         const { name, type, amount, status, comment } = req.body;
 
-        // Förbered SQL-frågan för att trycka in det nya paketet
+        
         const insert = db.prepare(`
             INSERT INTO salaries (name, type, amount, status, comment) 
             VALUES (?, ?, ?, ?, ?)
         `);
 
-        // Kör frågan och spara i databasen
-        const result = insert.run(name, type, amount, status, comment || "");
 
-        // Skapa ett svarsobjekt som innehåller det nya ID:t som SQLite skapade automatiskt
+        const result = insert.run(name, type, amount, status, comment || "");
+        
         const newSalary = {
-            id: result.lastInsertRowid, // Ger t.ex. 1304 eller nästa lediga ID
+            id: result.lastInsertRowid, 
             name,
             type,
             amount,
@@ -105,13 +99,12 @@ app.post("/api/salaries", (req, res) => {
     }
 });
 
-// Uppdatera status och kommentar i databasen via modalen
+
 app.put('/api/salaries/:id', (req, res) => {
     try {
         const salaryId = Number(req.params.id);
         const { status, comment } = req.body;
 
-        // Förbered SQL för att uppdatera raden i databasen
         const update = db.prepare(`
             UPDATE salaries 
             SET status = ?, comment = ? 
@@ -131,7 +124,7 @@ app.put('/api/salaries/:id', (req, res) => {
     }
 });
 
-// Radera ett löneunderlag från databasen
+
 app.delete('/api/salaries/:id', (req, res) => {
     try {
         const salaryId = Number(req.params.id);
@@ -151,7 +144,6 @@ app.delete('/api/salaries/:id', (req, res) => {
 });
 
 
-// Starta servern på port 3000
 app.listen(PORT, () => {
   console.log(`Servern är igång på http://localhost:${PORT}`);
 });

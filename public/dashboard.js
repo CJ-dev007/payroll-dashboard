@@ -1,7 +1,6 @@
 let currentSalaryId = null;
 
 window.addEventListener("DOMContentLoaded", () => {
-  console.log("Dashboard Lönekonsult är igång!");
 
 document.querySelectorAll('[data-icon]').forEach(el => {
   const iconName = el.getAttribute('data-icon');
@@ -62,7 +61,7 @@ let allSalaries = [];
         editRow(salary.id);
       });
 
-      let statusClass = "bg-gray-100 text-gray-800"; // Fallback om okänd status
+      let statusClass = "bg-gray-100 text-gray-800"; 
   
       switch(salary.status) {
           case "Inkommet":
@@ -79,8 +78,6 @@ let allSalaries = [];
               break;
       }
 
-        // OBS: amount kommer som en sträng ("8 TIM") från API:et. 
-        // Vi måste rensa bort texten innan vi kör toFixed för att koden inte ska krascha!
         const cleanAmount = String(salary.amount).replace(/[^0-9.]/g, "");
         const numericValue = Number(cleanAmount);
 
@@ -156,7 +153,6 @@ function deleteRow(employeeNo) {
 }
 
 function editRow(employeeNo) {
-  console.log("Hämtar detaljer för anställd nr:", employeeNo);
 
   fetch('/api/salaries')
     .then((response) => response.json())
@@ -210,34 +206,32 @@ const empId = document.getElementById("input-emp-id").value;
 const type = document.getElementById("input-type").value;
 const comment = document.getElementById("input-comment").value;
 
-    // --- BEGRÄNSNING ENBART FÖR TIMMAR ---
+   
 if (currency === "TIM") {
     const rawAmountText = document.getElementById("input-amount").value;
     
-    // 1. Kontrollera max totalt antal timmar (t.ex. max 168 timmar)
+    
     if (amount > 168) {
         alert("Du kan inte mata in mer än 168 timmar.");
-        return; // Avbryter sparningen
+        return; 
     }
 
-    // 2. Kontrollera antal siffror före och efter decimalen (max 2 heltal, max 2 decimaler)
-    // Vi delar upp texten vid punkt eller kommatecken
     const parts = rawAmountText.replace(",", ".").split(".");
     const heltal = parts[0];
     const decimaler = parts[1] || "";
 
     if (heltal.length > 3) {
         alert("Timmar kan maximalt ha 2 siffror före decimalen (max 99).");
-        return; // Avbryter sparningen
+        return;
     }
 
     if (decimaler.length > 2) {
         alert("Timmar kan maximalt ha 2 decimaler (t.ex. 4,50).");
-        return; // Avbryter sparningen
+        return; 
     }
   }
 
-          // 2. Paketera ihop det till ett snyggt objekt
+  
     const newSalaryData = {
         name: name,
         type: type,
@@ -260,8 +254,7 @@ if (currency === "TIM") {
         throw new Error("Kunde inte spara");
     })
     .then(data => {
-        console.log("Servern tog emot och sparade datan!", data);
-        
+          
         salaryForm.reset();
 
         allSalaries.push(data);
@@ -275,8 +268,6 @@ if (currency === "TIM") {
 
 
 function saveModalChanges() {
-  const employeeNo = document.getElementById("modal-employee-no").innerText;
-
   const updatedStatus = document.getElementById("modal-status").value;
   const updatedComment = document.getElementById("modal-comment").value;
 
@@ -286,26 +277,28 @@ function saveModalChanges() {
   };
 
   fetch(`/api/salaries/${currentSalaryId}`, {
-    method: "PUT", // Vi berättar för servern att vi vill UPPDATERA
+    method: "PUT", 
     headers: {
-      "Content-Type": "application/json" // Vi berättar att vi pratar JSON-språket
+      "Content-Type": "application/json" 
     },
-    body: JSON.stringify(updatedData) // Vi gör om paketet till text så det kan flyga över internet
+    body: JSON.stringify(updatedData) 
   })
   .then((response) => {
     if (response.ok) {
-      // 5. Om allt gick bra, stäng rutan och ladda om sidan så att tabellen uppdateras!
       closeModal();
-      window.location.reload();
+      const item = allSalaries.find((s) => s.id === currentSalaryId);
+      if (item) {
+        item.status = updatedStatus;
+        item.comment = updatedComment;
+      }
+      renderTable(allSalaries);
     } else {
       alert("Något gick fel när ändringarna skulle sparas.");
     }
   })
   .catch((error) => console.error("Fel vid sparande:", error));
-
 }
 
-// Koppla Avbryt-knappen i modalen så den lyssnar efter klick
 const cancelModalBtn = document.getElementById("cancel-modal-btn");
 if (cancelModalBtn) {
     cancelModalBtn.addEventListener("click", () => {
@@ -313,7 +306,6 @@ if (cancelModalBtn) {
     });
 }
 
-// Koppla Spara-knappen i modalen så den lyssnar efter klick
 const saveModalBtn = document.getElementById("save-modal-btn");
 if (saveModalBtn) {
     saveModalBtn.addEventListener("click", () => {
@@ -345,7 +337,6 @@ if (nameInput) {
   })
 }
 
-// Hämtar det EXAKTA nästa numret från backend när användaren skrivit klart namnet
 if (nameInput) {
   nameInput.addEventListener('blur', () => {
     if (nameInput.value.trim() !== "") {
@@ -354,7 +345,6 @@ if (nameInput) {
         .then(data => {
           const empIdInput = document.getElementById('input-emp-id');
           if (empIdInput) {
-            // Nu sätter vi det exakta numret som databasen har räknat ut!
             empIdInput.value = data.nextId;
           }
         })
@@ -363,36 +353,33 @@ if (nameInput) {
   });
 }
 
-// Funktion som sköter sökningen och filtreringen
+
 function filterSalaries() {
   
   const searchInput = document.getElementById("filter-search");
   const typeSelect = document.getElementById("filter-type");
   const statusSelect = document.getElementById("filter-status");
 
-  // Hämta värdena och gör om till små bokstäver så att sökningen inte är petig med stora/små
+
   const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : "";
   const selectedType = typeSelect ? typeSelect.value : "";
   const selectedStatus = statusSelect ? statusSelect.value : "";
 
-  // Filtrera den sparade listan
+
   const filteredList = allSalaries.filter(salary => {
-    // 1. Kolla sökord (matchar namn eller anställnings-id?)
-    const nameMatch = salary.name ? salary.name.toLowerCase().includes(searchTerm) : false;
-    const idMatch = salary.id ? salary.id.toString().includes(searchTerm) : false;
-    const matchesSearch = searchTerm === "" || nameMatch || idMatch;
 
-    // 2. Kolla lönetyp (eller visa alla om rullistan är tom)
-    const matchesType = selectedType === "" || salary.type === selectedType;
+  const nameMatch = salary.name ? salary.name.toLowerCase().includes(searchTerm) : false;
+  const idMatch = salary.id ? salary.id.toString().includes(searchTerm) : false;
+  const matchesSearch = searchTerm === "" || nameMatch || idMatch;
 
-    // 3. Kolla status (eller visa alla om rullistan är tom)
-    const matchesStatus = selectedStatus === "" || salary.status === selectedStatus;
 
-    // Ta bara med raden om den klarar alla tre kontrollerna!
-    return matchesSearch && matchesType && matchesStatus;
+  const matchesType = selectedType === "" || salary.type === selectedType;
+
+  const matchesStatus = selectedStatus === "" || salary.status === selectedStatus;
+
+  return matchesSearch && matchesType && matchesStatus;
   });
 
-  // Skicka den rensade listan till din utritningsfunktion
   renderTable(filteredList);
 }
 })
